@@ -73,3 +73,28 @@ void onDraw() {
 
 }
 ```
+
+## Showing Custom Startup Logo
+You can display a static texture during the initial loading of the application by overriding the showStartUpLogo method:
+
+```java
+@Override
+protected void showStartUpLogo(long pWindowHandle) {
+    final var lTexture = mResourceManager.textureManager().loadTexture("LOGO_TEXTURE", "//res//textures//logo.png", LintfordCore.CORE_ENTITY_GROUP_ID);
+
+    // clear the background to a solid color
+    glClearColor(0f, 0f, 0f, 1f);
+    GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+
+    // we need a texture batch to display the texture (it can be immediately released)
+    final var lTextureBatch = new TextureBatchPCT();
+    lTextureBatch.loadGLContent(mResourceManager);
+    lTextureBatch.begin(mHUD);
+    lTextureBatch.draw(lTexture, 0, 0, 256, 256, -128, -128, 256, 256, -0.1f, ColorConstants.WHITE);
+    lTextureBatch.end();
+    lTextureBatch.unloadGLContent();
+
+    glfwSwapBuffers(pWindowHandle);
+
+}
+```
