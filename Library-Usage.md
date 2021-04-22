@@ -98,3 +98,48 @@ protected void showStartUpLogo(long pWindowHandle) {
 
 }
 ```
+# Input
+
+## Custom key Binds
+
+You can also define custom key binds and attach them to pre-defined actions. You can then directly poll these custom actions to see if the user-bound key has been pressed.
+The following code demonstrates this:
+
+```java
+public class BaseGame extends LintfordCore {
+
+	// members variables and constructor omitted //
+
+	@Override
+	protected void onInitializeInputActions(EventActionManager pEventActionManager) {
+ 	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_FIRE_PRIMARY, GLFW.GLFW_KEY_X);
+ 	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_JUMP, GLFW.GLFW_KEY_SPACE);
+  	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_MOVE_LEFT, GLFW.GLFW_KEY_A);
+ 	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_MOVE_RIGHT, GLFW.GLFW_KEY_D);
+  	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_MOVE_UP, GLFW.GLFW_KEY_W);
+ 	   pEventActionManager.registerNewEventAction(InputEventActions.INPUT_ACTION_EVENT_MOVE_DOWN, GLFW.GLFW_KEY_S);
+
+ 	   super.onInitializeInputActions(pEventActionManager);
+
+	}
+
+	@Override
+	public boolean handleInput(LintfordCore pCore) {
+		final var lEventActionManager = pCore.input().eventActionManager();
+
+		if (lEventActionManager.getCurrentControlActionState(InputEventActions.INPUT_ACTION_EVENT_FIRE_PRIMARY)) {
+			// fire the primary weapon
+		}
+	}
+}
+```
+
+You can change the key binding later by changing the 'boundKeyCode' variable within the EventAction instance (for example, from the GLFWKeyCallback method):
+
+```java
+@Override // GLFWKeyCallback
+public void invoke(long pWindow(int pKey, int pScanCode, int pAction, int pMods) {
+	mSelectedEventAction.boundKeyCode = pKey;
+}
+```
+
