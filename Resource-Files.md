@@ -13,25 +13,46 @@ Here are some examples of loading resources in your game:
 
 ```java
 public class ResourcesDemo {
+        // Variables
+        private SpriteSheetDefinition mCharacterSpriteSheet;
+        private SpriteInstance mCharacterSprite;
+
+        private SpriteBatch mSpriteBatch;
+
 	// Constructor
 	public ResourcesDemo() {
-
+                mSpriteBatch = new SpriteBatch();
 	}
 
 	void onLoadGlContent(LintfordCore pCore) {
-		final var lCharacterSpriteSheet = mResourceManager.spriteSheetManager().loadSpriteSheet("res//spritesheets//spritesheetCharacter.json", LintfordCore.CORE_ENTITY_GROUP_ID);
+		mCharacterSpriteSheet = mResourceManager.spriteSheetManager().loadSpriteSheet("res//spritesheets//spritesheetCharacter.json", LintfordCore.CORE_ENTITY_GROUP_ID);
 		// Load a sprite instance as defined within the spritesheet
-		final var lCharacterSpriteInstance = mCharacterSpriteSheet.getSpriteInstance("idle");
+		mCharacterSprite = mCharacterSpriteSheet.getSpriteInstance("idle");
 
 		// Load a texture from a resource stream
 		final var lCustomTexture = TextureManager.textureManager().loadTexture("TEXTURE_WORLD", "/res/textures/textureWorld.png");
 
 		// Load a new font resource
 		final var lFontUnit = mResourceManager.fontManager().loadNewFont("FONT_INGAME_16", "res/fonts/arial.ttf", 16);
+
+                mSpriteBatch.loadGlContent(pCore);
 	}
 
-// ... rest of class omitted ... //
+        void onUnloadGLContent() {
+                mSpriteBatch.unloadGlContent();
+        }
 
+        void onUpdate(LintfordCore pCore) {
+		mCharacterSprite.update(pCore);
+        }
+
+        void onDraw(LintfordCore pCore) {
+		GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+
+		mSpriteBatch.begin(mHUD);
+		mSpriteBatch.draw(mCharacterSpriteSheet, mCharacterSprite, -.01f, ColorConstants.WHITE);
+		mSpriteBatch.end();
+        }
 }
 ```
 
