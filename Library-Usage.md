@@ -1,0 +1,75 @@
+# Library Usage
+Once you have cloned the Java-LDLibraryGL repository, you can import the source code into your IDE workspace. It should then be added as a reference into your game project's classpath. 
+
+Once you have done this, you are able to import the packages from the LDLibrary and access the classes within.
+
+The following code demonstrates how to create a derived class of LintfordCore and create a GLFW window.
+
+```java
+// Import the OpenGL bindings from within the LWJGL framework
+import org.lwjgl.opengl.GL11;
+
+// import LDLibrary classes
+import net.ld.library.GameInfo;
+import net.ld.library.core.LWJGLCore;
+
+/** Create a class which extends LintfordCore. This will be responsible for instantiating and opening an OpenGL window. */
+public class GameBase extends LintfordCore {
+
+    public GameBase() {
+        mIsFixedTimeStep = true;
+    }
+
+    /** Main entry point for the game. */
+    public static void main(String args[]) {
+        GameInfo lGameInfo = new GameInfo() { 
+            @Override
+            public String windowTitle() {
+                return "New Game";
+            }
+        };
+
+        final var lGameBase = new GameBase(lGameInfo);
+        lGameBase.createWindow(); 
+    }
+```
+
+LintfordCore is an abstract class which defines core methods for an OpenGL game. The abstracted methods are called automatically, and sequentially, and comprise the following:
+
+```java
+/// This is called once at the start of the application. 
+/// From here you can set the initial state for OpenGL.
+void onInitialiseGL() {
+
+}
+
+/// This method is also called once, and it provides a convenient
+/// place to initialise any other classes for your game.
+void onInitialiseApp() {
+
+}
+
+
+/// This is called once at the beginning of the application 
+/// and after onInitialiseGL(). Here you can begin 
+/// loading OpenGL resources and using the OpenGL context.
+void onLoadContent() {
+
+} 
+
+/// Called once per frame, before onUpdate(), and 
+/// is where you can handle input.
+boolean onHandleInput() {
+
+}
+
+/// Called once per frame
+void onUpdate(GameTime pGameTime) {
+
+} 
+
+/// Called once per frame
+void onDraw() {
+
+}
+```
