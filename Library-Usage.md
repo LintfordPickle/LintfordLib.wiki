@@ -1,9 +1,7 @@
 # Library Usage
 Once you have cloned the Java-LDLibraryGL repository, you can import the source code into your IDE workspace. It should then be added as a reference into your game project's classpath. 
 
-Once you have done this, you are able to import the packages from the LDLibrary and access the classes within.
-
-The following code demonstrates how to create a derived class of LintfordCore and create a GLFW window.
+The following code demonstrates how to create a derived class of LintfordCore and create a game window using GLFW.
 
 ```java
 // Import the OpenGL bindings from within the LWJGL framework
