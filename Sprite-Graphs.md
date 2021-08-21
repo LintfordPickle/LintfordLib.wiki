@@ -2,11 +2,11 @@
 
 A sprite graph is a graph of nodes, in which every node of the graph contains a sprite and meta-data needed to render that sprite as part of a larger entity. The aim of the sprite graph is to allow a developer to create a hierarchy of sprites with some dependencies between them, such as relative positions of child sprites and Z-Depth information. An example of this would be a video game character which consists of multiple smaller sprites, perhaps body parts and clothing. This technique is known as [paper dolling](https://en.wikipedia.org/wiki/Paper_doll_(video_games)).
 
-A sprite graph has a single root node
-
 # Structure
 
-A node can optionally have any of the following properties:
+A sprite graph has a single root node, the instance of which defines the position of the sprite graph in the world. All sprites attached to the graph on the child nodes are rendered relative to the root node.
+
+SpriteGraphInstanceNodes comprise the following properties:
 
 | Property Name  | Comment |
 | ------------- | ------------- |
@@ -23,6 +23,13 @@ Pivot points are properties of the individual sprite frames, but worth mentionin
 
 ## Anchor Points
 
-A sprite frame can contain any number of anchor points. An anchor point is a named position on the sprite frame defined relative to the center point of the sprite frame. Optionally, the anchor point can also contain a rotation
+A sprite frame can contain any number of anchor points. An anchor point is used to transform child nodes. Anchors comprise a name, position (relative to the centre point) and a rotation. 
+During the update of a SpriteGraphInstance, a SpriteGraphInstanceNode will check which anchor a child node should be attached to (if any) and apply the necessary transform from the current SpriteFrame to update that child.
 
-Rendering
+# Rendering
+
+SpriteGraphInstances can be rendered using an instance of the SpriteGraphRenderer class.
+
+During the rendering of a sprite graph, the graph is flattened, and the result ordered and stored in a list. The renderer then iterates over the list. The ordering of the flattened list is usually based on the z-depth.
+
+Because the 
