@@ -26,10 +26,12 @@ Pivot points are properties of the individual sprite frames, but worth mentionin
 A sprite frame can contain any number of anchor points. An anchor point is used to transform child nodes. Anchors comprise a name, position (relative to the centre point) and a rotation. 
 During the update of a SpriteGraphInstance, a SpriteGraphInstanceNode will check which anchor a child node should be attached to (if any) and apply the necessary transform from the current SpriteFrame to update that child.
 
+# Sprite Graph Attachments
+
+Each SpriteGraphNodeInstance of a SpriteGraph can have a specific sprite sheet assigned to it, which will then be used to render the node, as well as provide anchors for other child nodes further down the graph. Spritesheets can be assigned to the node by using instances of ISpriteGraphAttachments. Nodes which have nothing attached will still have their child nodes rendered, and thus place-holder nodes can be added to the graph.
+
 # Rendering
 
 SpriteGraphInstances can be rendered using an instance of the SpriteGraphRenderer class.
 
 During the rendering of a sprite graph, the graph is flattened, and the result ordered and stored in a list. The renderer then iterates over the list. The ordering of the flattened list is usually based on the z-depth.
-
-Because the 
