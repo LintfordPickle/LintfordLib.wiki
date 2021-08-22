@@ -6,7 +6,7 @@ The aim of sprite graphs are to allow developers to create a hierarchy of sprite
 
 # Structure
 
-A sprite graph has a single root node, the instance of which defines the position of the sprite graph in the world. All sprites attached to the graph on the child nodes are rendered relative to the root node. Each node (including the root) can have any number of child nodes.
+Sprite graphs have a single root node, the instance of which defines the position of the graph in the world. All sprites attached to the graph (as child nodes) are rendered relative to the root node. Each node, including the root, can have any number of child nodes.
 
 SpriteGraphInstanceNodes comprise the following properties:
 
@@ -18,6 +18,21 @@ SpriteGraphInstanceNodes comprise the following properties:
 | Attachment Category | The attachment category is used as a filter which attaching NodeAttachments to the sprite graph. For example, ensuring you cannot wear a sword on your head |  
 | Child Parts | A collection of child nodes. |
 
+
+# Instantiating
+All SpriteGraphDefinitions are loaded from resource files by the resource manager. After which, the definitions can be accessed by name.
+In order to use a sprite graph, one needs to request an instance of the graph (the SpriteGraphInstance and SpriteGraphNodeinstance) from the SpriteGraphManager.
+
+
+# Updating
+
+The parent nodes set the transform of child nodes before calling update. If the current node has a sprite attached, then the position of the child node will be based on the anchor point of the current node and the pivot point of the child. This utilizes the 'anchorNodeName' property of the node in the SpriteGraphDefinition.
+
+# Rendering
+
+SpriteGraphInstances can be rendered using an instance of the SpriteGraphRenderer class.
+
+During the rendering of a sprite graph, the graph is flattened, and the result ordered and stored in a list. The renderer then iterates over the list. The ordering of the flattened list is usually based on the z-depth.
 
 ## Pivot Points
 
@@ -31,9 +46,3 @@ During the update of a SpriteGraphInstance, a SpriteGraphInstanceNode will check
 # Sprite Graph Attachments
 
 Each SpriteGraphNodeInstance of a SpriteGraph can have a specific sprite sheet assigned to it, which will then be used to render the node, as well as provide anchors for other child nodes further down the graph. Spritesheets can be assigned to the node by using instances of ISpriteGraphAttachments. Nodes which have nothing attached will still have their child nodes rendered, and thus place-holder nodes can be added to the graph.
-
-# Rendering
-
-SpriteGraphInstances can be rendered using an instance of the SpriteGraphRenderer class.
-
-During the rendering of a sprite graph, the graph is flattened, and the result ordered and stored in a list. The renderer then iterates over the list. The ordering of the flattened list is usually based on the z-depth.
