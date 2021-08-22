@@ -1,6 +1,8 @@
 # Introduction
 
-A sprite graph is a graph of nodes, in which every node of the graph contains a sprite and meta-data needed to render that sprite as part of a larger entity. The aim of the sprite graph is to allow a developer to create a hierarchy of sprites with some dependencies between them, such as relative positions of child sprites and Z-Depth information. An example of this would be a video game character which consists of multiple smaller sprites, perhaps body parts and clothing. This technique is known as [paper dolling](https://en.wikipedia.org/wiki/Paper_doll_(video_games)).
+Sprite graphs are graphs of nodes, in which each node of a graph can potentially contain a renderable sprite, and the meta-data needed to render that sprite as part of a larger entity. The aim of sprite graphs are to allow developers to create a hierarchy of sprites which can be manipulated in the game world as a single entity. Changes made to a node of the graph propagate down to the children ([forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics))
+
+Sprite graph nodes alter the trans. An example of this would be a video game character which consists of multiple smaller sprites, perhaps body parts and clothing. This technique is known as [paper dolling](https://en.wikipedia.org/wiki/Paper_doll_(video_games)).
 
 # Structure
 
