@@ -1,12 +1,12 @@
 # Introduction
 
-Sprite graphs are graphs of nodes, in which each node of a graph can potentially contain a renderable sprite, and the meta-data needed to render that sprite as part of a larger entity. The aim of sprite graphs are to allow developers to create a hierarchy of sprites which can be manipulated in the game world as a single entity. Changes made to a node of the graph propagate down to the children ([forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics))
+Sprite graphs are graphs of nodes, in which each node of a graph can potentially contain a renderable sprite, and the meta-data needed to render that sprite as part of a larger entity. Changes made to a node of the graph propagate down to the children ([forward kinematics](https://en.wikipedia.org/wiki/Forward_kinematics))
 
-Sprite graph nodes alter the trans. An example of this would be a video game character which consists of multiple smaller sprites, perhaps body parts and clothing. This technique is known as [paper dolling](https://en.wikipedia.org/wiki/Paper_doll_(video_games)).
+The aim of sprite graphs are to allow developers to create a hierarchy of sprites which can be manipulated in the game world as a single entity. An example of this would be a video game character which consists of multiple smaller sprites, perhaps body parts and clothing. This technique is known as [paper dolling](https://en.wikipedia.org/wiki/Paper_doll_(video_games)).
 
 # Structure
 
-A sprite graph has a single root node, the instance of which defines the position of the sprite graph in the world. All sprites attached to the graph on the child nodes are rendered relative to the root node.
+A sprite graph has a single root node, the instance of which defines the position of the sprite graph in the world. All sprites attached to the graph on the child nodes are rendered relative to the root node. Each node (including the root) can have any number of child nodes.
 
 SpriteGraphInstanceNodes comprise the following properties:
 
