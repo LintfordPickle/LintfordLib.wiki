@@ -14,8 +14,31 @@ import net.ld.library.core.LWJGLCore;
 /** Create a class which extends LintfordCore. This will be responsible for instantiating and opening an OpenGL window. */
 public class GameBase extends LintfordCore {
 
-    public GameBase() {
+    public GameBase(GameInfo gameInfo, String[] args) {
         mIsFixedTimeStep = true;
+
+        // use '%appdata%/<gameInfo.applicationName>' (windows) for game storage
+        AppStorage.UseLocalDirectory = false;
+    }
+
+    // this method allows you to override the default fonts used in various parts of the engine
+    @Override
+    protected void onInitializeBitmapFontSources(BitmapFontManager pFontManager) {
+        super.onInitializeBitmapFontSources(pFontManager);
+
+        ScreenManager.ScreenManagerFonts.AddOrUpdate(ScreenManager.FONT_MENU_TOOLTIP_NAME, "res/fonts/fontKaffeesatz12Bold.json");
+        ScreenManager.ScreenManagerFonts.AddOrUpdate(ScreenManager.FONT_MENU_ENTRY_NAME, "res/fonts/fontKaffeesatz14.json");
+        ScreenManager.ScreenManagerFonts.AddOrUpdate(ScreenManager.FONT_MENU_BOLD_ENTRY_NAME, "res/fonts/fontKaffeesatz16Bold.json");
+        ScreenManager.ScreenManagerFonts.AddOrUpdate(ScreenManager.FONT_MENU_TITLE_NAME, "res/fonts/fontKaffeesatz56.json");
+
+        ScreenManager.ScreenManagerFonts.AddOrUpdate(ToastManager.FONT_TOAST_NAME, "res/fonts/fontKaffeesatz14.json");
+
+        RendererManager.RendererManagerFonts.AddOrUpdate(RendererManager.HUD_FONT_TEXT_BOLD_SMALL_NAME, "res/fonts/fontKaffeesatz12Bold.json");
+
+        RendererManager.RendererManagerFonts.AddOrUpdate(RendererManager.UI_FONT_TEXT_NAME, "res/fonts/fontKaffeesatz14.json");
+	RendererManager.RendererManagerFonts.AddOrUpdate(RendererManager.UI_FONT_TEXT_BOLD_NAME, "res/fonts/fontKaffeesatz16Bold.json");
+	RendererManager.RendererManagerFonts.AddOrUpdate(RendererManager.UI_FONT_HEADER_NAME, "res/fonts/fontKaffeesatz18Bold.json");
+        RendererManager.RendererManagerFonts.AddOrUpdate(RendererManager.UI_FONT_TITLE_NAME, "res/fonts/fontKaffeesatz56.json");
     }
 
     /** Main entry point for the game. */
